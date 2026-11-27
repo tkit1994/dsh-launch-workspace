@@ -1,0 +1,5 @@
+# Launch directory workspace: one Host row registers the launch directory and
+# publishes it to the page; its Client half opens that Workspace on load.
+- insert:
+    - id: launch-workspace
+      name: 'dsh-launch-workspace'

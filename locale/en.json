@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Launch directory workspace",
+    "description": "Registers the directory you ran `dsh web` in as a Workspace and opens it when the page loads, so each terminal launch starts in its own project instead of the Workspace selected last time. A restored Session that already belongs to that Workspace stays open, so relaunching in one project resumes it; launching from another directory opens that directory's Workspace. A filesystem root is never registered. Turning the plugin off restores the stock behavior: the page resumes the last Session."
+  }
+}
