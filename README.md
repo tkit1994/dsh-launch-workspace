@@ -85,10 +85,20 @@ dsh plugin --profile web add "github:<你的账号>/dsh-launch-workspace"
 
 Git 安装的包不会自动更新（`listBundles` 不认为 Git 仓库有版本列表可查）。
 
-- 页面：在 **Plugins** 里对该 bundle 执行 **Update**，并给它新提交的规格；更新要求规格固定在
-  完整 40 位 commit 上（例如
-  `github:<账号>/dsh-launch-workspace#<完整commit>`），否则会被拒绝为不可更新。
-- 或者直接**移除再安装**一次新 commit 的规格。
+- 升级方式：在 **Plugins** 里移除该 bundle，再按第 2 步用新规格安装一次。
+- 若想用页面上的 **Update**：安装规格和更新规格都必须固定在**完整 40 位 commit** 上
+  （例如 `github:<账号>/dsh-launch-workspace#<完整commit>`）；用分支（如 `#main`）安装的副本
+  不会被识别为可更新的 Git bundle。
+- 公开仓库用 https（`github:<账号>/<仓库>`）；私有仓库要那台机器的 git 能通过凭证助手或 SSH
+  访问，否则 `pnpm` 拉取会失败。
+
+## 版本兼容
+
+本包没有写 `engines.dsh`，也没有 DSH 包 `peerDependencies`，因为它在运行时只 import
+`node:path`，其余能力都通过 `inject` 从宿主取得；所以 DSH 侧不做版本闸门。插件在 DSH
+`0.2.2-rc.5` 上验证过；如果别的机器版本更老、缺少 `webserver/index-inject` 的 `global` 行或
+`ctx.workspaceRegistry`，插件会保持 inactive 或静默跳过，不会报错。
+
 
 ## 关闭与卸载
 
